@@ -21,9 +21,12 @@ Learning games for ages 4–12 with spoken English prompts, no ads and offline p
 | 🧠 Brain Games | Matching, Copy the Tune, What Comes Next?, Balloons |
 | 📚 Learn | Letters & Words, Math (6+), Jobs, Who Does It?, และ Counting, Colors & Shapes, Animal Sounds สำหรับเด็กเล็ก |
 | 🤝 Feelings & Friends | Feelings, Kind Choices, Take Turns (เล่นกับคอมพิวเตอร์ เป็นทีม หรือกับเพื่อน) |
+| 🏃 Move | Move With Me (ท่าสัตว์สำหรับเด็กเล็ก, ออกกำลังกายแบบเด็กตั้งแต่ 8 ขวบ), Freeze Dance, Robot Says, Kids Yoga |
 | 🌙 Relax | Breathing, Painting (มีโหมดภาพสมมาตร), Star Sky |
 
-ปุ่ม **For grown-ups** ที่หน้าหลักต้องตอบโจทย์บวกเลขก่อนเข้า ข้างในตั้งเวลาเล่นต่อวันได้ (10–60 นาที) และมีคำอธิบายว่าแต่ละหมวดฝึกทักษะอะไร
+ปุ่ม **For grown-ups** ที่หน้าหลักต้องตอบโจทย์บวกเลขก่อนเข้า ข้างในตั้งเวลาเล่นต่อวันได้ (10–60 นาที) ดูได้ว่าวันนี้ลูกขยับร่างกายไปกี่นาที และมีคำอธิบายว่าแต่ละหมวดฝึกทักษะอะไร
+
+เกมหมวด **Move** ให้เด็กลุกขึ้นขยับตัวจริง ควรจัดพื้นที่ให้โล่งก่อนเล่น
 
 ## เปิดใช้ GitHub Pages (ทำครั้งเดียว)
 

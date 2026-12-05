@@ -1,7 +1,7 @@
 // Little Fun Park service worker: plays offline after the first visit.
 // Serves the saved copy right away and quietly fetches a fresh one for next time.
 // Change CACHE when you publish a new version so old files are cleared.
-const CACHE = 'fun-park-v1';
+const CACHE = 'fun-park-v2';
 const CORE = [
   './',
   './index.html',
