@@ -605,6 +605,48 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 4px; }
 @keyframes aWiggle { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
 @keyframes aDance { from { transform: translateY(0) rotate(-10deg); } to { transform: translateY(-12%) rotate(10deg); } }
 
+/* ---------- snow princess theme (html[data-look="snow"]) ---------- */
+.aurora, .castle-slot, .snowfall, .mascot { display: none; }
+:root[data-look="snow"] { --sky-pale: #EEF4FF; --lift: rgba(70, 80, 170, .22); }
+:root[data-look="snow"] body { background: #DCE8FF; }
+:root[data-look="snow"] .home, :root[data-look="snow"] .age-scr { background: linear-gradient(#6F7FE6 0%, #9DB7FA 40%, #DCE9FF 74%, #F4F8FF 100%); }
+:root[data-look="snow"] .sun, :root[data-look="snow"] .cloud { display: none; }
+:root[data-look="snow"] .hill.h1 { background: #FFFFFF; box-shadow: inset 0 20px 30px rgba(150, 180, 240, .35); }
+:root[data-look="snow"] .hill.h2 { background: #E3EDFF; }
+:root[data-look="snow"] .aurora {
+  display: block; position: absolute; left: -10%; right: -10%; top: 3%; height: 34%;
+  background: linear-gradient(100deg, rgba(120, 255, 214, 0), rgba(120, 255, 214, .4) 30%, rgba(180, 150, 255, .4) 62%, rgba(120, 200, 255, 0));
+  filter: blur(26px); transform: skewY(-6deg); animation: aurora 12s ease-in-out infinite alternate;
+}
+@keyframes aurora { from { transform: skewY(-6deg) translateX(-4%); opacity: .7; } to { transform: skewY(-3deg) translateX(4%); opacity: 1; } }
+:root[data-look="snow"] .castle-slot { display: block; position: absolute; right: 3%; bottom: 8vmin; width: 30vmin; }
+.castle-slot svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 0 12px rgba(255, 255, 255, .7)); }
+:root[data-look="snow"] .snowfall { display: block; position: absolute; inset: 0; overflow: hidden; }
+.snowfall i { position: absolute; top: -8%; font-style: normal; line-height: 1; color: #fff; text-shadow: 0 0 6px rgba(255, 255, 255, .85); animation: snowfall linear infinite; }
+@keyframes snowfall { from { transform: translate(0, 0) rotate(0deg); } to { transform: translate(var(--dx, 20px), 118vh) rotate(360deg); } }
+:root[data-look="snow"] .title { color: #fff; text-shadow: 0 0 14px rgba(190, 220, 255, .95), 0 3px 0 #5B63C9; }
+:root[data-look="snow"] .tile { background-image: linear-gradient(160deg, rgba(255, 255, 255, .4), rgba(255, 255, 255, 0) 48%); border: 3px solid rgba(255, 255, 255, .75); }
+:root[data-look="snow"] .age-btn { border: 3px solid rgba(255, 255, 255, .8); background-image: linear-gradient(160deg, rgba(255, 255, 255, .4), rgba(255, 255, 255, 0) 50%); }
+:root[data-look="snow"] .tile::after {
+  content: "❄"; position: absolute; top: 6%; right: 7%; color: #fff; opacity: .8; line-height: 1; pointer-events: none;
+  font-size: 1.2rem; font-size: 11cqmin; animation: twinkle 2.6s ease-in-out infinite;
+}
+:root[data-look="snow"] .screen:not(.home):not(.age-scr):not(.sky-scr):not(.freeze-scr) {
+  background: radial-gradient(rgba(255, 255, 255, .9) 1.4px, transparent 2px) 0 0 / 30px 30px, linear-gradient(#F3F6FF, #D7E3FF) !important;
+}
+:root[data-look="snow"] .round-btn, :root[data-look="snow"] .stars, :root[data-look="snow"] .pill, :root[data-look="snow"] .prompt { box-shadow: 0 0 0 2px #fff, 0 5px 0 var(--lift); }
+:root[data-look="snow"] .mascot {
+  position: absolute; z-index: 2; display: grid; place-items: center; border: 4px solid #fff; border-radius: 50%; padding: 0;
+  left: max(16px, env(safe-area-inset-left, 0px)); bottom: 64px; width: clamp(72px, 13vmin, 120px); height: clamp(72px, 13vmin, 120px);
+  background: radial-gradient(circle at 40% 35%, #FFFFFF, #DCEBFF); font-size: clamp(42px, 7.6vmin, 70px); line-height: 1;
+  box-shadow: 0 0 0 6px rgba(160, 190, 255, .45), 0 8px 18px rgba(60, 70, 160, .25); animation: mascotFloat 3.2s ease-in-out infinite;
+}
+:root[data-look="snow"] .age-scr .mascot { bottom: 22px; }
+.mascot .m-crown { position: absolute; top: -16%; right: -8%; font-size: 42%; animation: twinkle 2s ease-in-out infinite; }
+@keyframes mascotFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.confetti.flake { width: auto; height: auto; border-radius: 0; line-height: 1; text-shadow: 0 0 4px rgba(255, 255, 255, .9); }
+.look-chip { border: 0; border-radius: 999px; padding: 8px 16px; background: var(--paper); color: var(--ink); font-family: var(--font-display); font-weight: 700; font-size: 15px; box-shadow: 0 3px 0 var(--lift); }
+
 /* ---------- effects layer ---------- */
 #fx { position: fixed; inset: 0; z-index: 50; pointer-events: none; overflow: hidden; }
 .spark { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; }
@@ -695,7 +737,9 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 4px; }
   <section class="screen age-scr" data-screen="age">
     <div class="scenery" aria-hidden="true">
       <div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div>
+      <div class="aurora"></div><div class="castle-slot"></div>
       <div class="hill h2"></div><div class="hill h1"></div>
+      <div class="snowfall"></div>
     </div>
     <header class="bar">
       <span class="bar-spacer" aria-hidden="true"></span>
@@ -703,13 +747,16 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 4px; }
       <span class="bar-spacer" aria-hidden="true"></span>
     </header>
     <div class="age-grid" id="ageGrid" role="group" aria-label="Pick your age"></div>
+    <button class="mascot" type="button" aria-label="Princess Crystal says hello"><span class="m-face" aria-hidden="true">👸</span><span class="m-crown" aria-hidden="true">❄️</span></button>
   </section>
 
   <!-- HOME -->
   <section class="screen home" data-screen="home" hidden>
     <div class="scenery" aria-hidden="true">
       <div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div>
+      <div class="aurora"></div><div class="castle-slot"></div>
       <div class="hill h2"></div><div class="hill h1"></div>
+      <div class="snowfall"></div>
     </div>
     <header class="bar">
       <button class="round-btn" id="muteBtn" type="button" aria-label="Sound off" aria-pressed="false">🔊</button>
@@ -717,7 +764,8 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 4px; }
       <div class="stars" aria-label="Stars collected"><span class="s-ico" aria-hidden="true">⭐</span><b class="star-num">0</b></div>
     </header>
     <nav class="tile-grid" id="catGrid" aria-label="Pick a kind of game"></nav>
-    <footer class="home-foot"><button class="age-chip" id="ageChip" type="button" data-go="age">🎂 Age 4</button><button class="parent-btn" id="parentBtn" type="button">For grown-ups</button></footer>
+    <footer class="home-foot"><button class="age-chip" id="ageChip" type="button" data-go="age">🎂 Age 4</button><button class="look-chip" id="lookChip" type="button" aria-label="Change the theme">Theme: ❄️</button><button class="parent-btn" id="parentBtn" type="button">For grown-ups</button></footer>
+    <button class="mascot" type="button" aria-label="Princess Crystal says hello"><span class="m-face" aria-hidden="true">👸</span><span class="m-crown" aria-hidden="true">❄️</span></button>
   </section>
 
   <!-- BALLOONS -->
@@ -1150,7 +1198,7 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem('suansanuk:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem('suansanuk:' + k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } }
 };
-const state = { stars: store.get('stars', 0), muted: store.get('muted', false), screen: 'age', prev: '', age: store.get('age', 4), cat: 'brain' };
+const state = { stars: store.get('stars', 0), muted: store.get('muted', false), screen: 'age', prev: '', age: store.get('age', 4), cat: 'brain', look: store.get('look', 'snow') };
 // difficulty is remembered per age, so siblings sharing the iPad keep their own progress
 const lvl = {
   key: id => 'lvl:' + state.age + ':' + id,
@@ -1645,7 +1693,8 @@ const sfx = {
   sparkle() { [1567.98, 2093, 2637].forEach((f, i) => tone(f, .2, { vol: .12, at: i * .06 })); },
   whoosh() { noise(.5, { freq: 300, q: .7, vol: .4, to: 3200 }); },
   stamp() { tone(260, .14, { vol: .35, to: 110 }); noise(.07, { freq: 900, vol: .2 }); },
-  lullaby() { [783.99, 659.25, 587.33, 523.25].forEach((f, i) => tone(f, .55, { vol: .22, at: i * .3 })); }
+  lullaby() { [783.99, 659.25, 587.33, 523.25].forEach((f, i) => tone(f, .55, { vol: .22, at: i * .3 })); },
+  magic() { [1318.51, 1567.98, 1975.53, 2637.02].forEach((f, i) => tone(f, .4, { vol: .09, at: i * .055 })); tone(659.25, .5, { type: 'triangle', vol: .08 }); }
 };
 // soft bell with a little echo, for Star Sky
 let echo = null;
@@ -1710,7 +1759,12 @@ function sayQueue(parts) {
 
 /* ---------- effects ---------- */
 const fx = $('#fx');
-const PARTY = COLORS.map(c => c.c);
+let PARTY = COLORS.map(c => c.c);
+// snow princess theme: tile colours (fill, darker edge) and party colours
+const SNOW_TILES = [['#8E7CF0', '#6A58C9'], ['#3FA4E8', '#1F7CC0'], ['#E27BC0', '#B9559A'], ['#2FB3A6', '#1E8A80'],
+  ['#6C78E0', '#4B55B8'], ['#A574E8', '#7E4EC2'], ['#4E9BF0', '#2E74C6'], ['#EC7FA8', '#C45A83']];
+const SNOW_PARTY = ['#8E7CF0', '#3FA4E8', '#E27BC0', '#2FB3A6', '#7FB8FF', '#B9A6FF'];
+const rewardName = () => state.look === 'snow' ? 'snowflake' : 'star';
 function centerOf(from) {
   if (!from) return { x: innerWidth / 2, y: innerHeight / 2 };
   if (from.getBoundingClientRect) { const r = from.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
@@ -1751,6 +1805,7 @@ function confetti(n = 70) {
   for (let i = 0; i < n; i++) {
     const p = document.createElement('i'); p.className = 'confetti';
     p.style.left = rand(0, W) + 'px'; p.style.background = PARTY[i % PARTY.length];
+    if (state.look === 'snow') { p.className = 'confetti flake'; p.textContent = '❄'; p.style.background = 'none'; p.style.color = PARTY[i % PARTY.length]; p.style.fontSize = rand(14, 30).toFixed(0) + 'px'; }
     fx.appendChild(p);
     const an = p.animate([
       { transform: 'translate(0,0) rotate(0deg)' },
@@ -1768,7 +1823,7 @@ function addStar(from) {
   if (!target || reduceMotion || !document.body.animate) { renderStars(); bump(target); sfx.sparkle(); return; }
   const a = centerOf(from), tr = target.getBoundingClientRect();
   const b = { x: tr.left + 26, y: tr.top + tr.height / 2 };
-  const s = document.createElement('span'); s.className = 'fly-star'; s.textContent = '⭐';
+  const s = document.createElement('span'); s.className = 'fly-star'; s.textContent = state.look === 'snow' ? '❄️' : '⭐';
   s.style.left = a.x + 'px'; s.style.top = a.y + 'px';
   fx.appendChild(s);
   const an = s.animate([
@@ -1796,7 +1851,7 @@ function fitGrid(n, W, H, gap, aspect) {
    ========================================================= */
 const games = {};
 games.home = {
-  enter(quiet) { renderAgeChip(); this.layout(); if (!quiet) say('What do you want to play?'); },
+  enter(quiet) { renderAgeChip(); this.layout(); if (!quiet) say(state.look === 'snow' ? 'Welcome to the snow palace! What do you want to play?' : 'What do you want to play?'); },
   layout() { layoutTiles($('#catGrid'), CATS.length); }
 };
 
@@ -1860,7 +1915,7 @@ games.balloons = (() => {
     const word = rule ? String(b.v) : b.col.name;
     if (popped % 10 === 0) {
       addStar({ x, y }); confetti(40);
-      if (rule) { newRule(); say(word + '! Great job! Next: ' + rule.say); } else say(word + '! Great job! You got a star!');
+      if (rule) { newRule(); say(word + '! Great job! Next: ' + rule.say); } else say(word + '! Great job! You got a ' + rewardName() + '!');
     } else say(word + '!');
   }
   return {
@@ -2352,7 +2407,7 @@ function tileHTML(g, extra) {
     g.icon + '<span class="lbl">' + esc(g.name) + '</span></button>';
 }
 function buildHome() {
-  $('#catGrid').innerHTML = CATS.map(c => tileHTML({ c: c.c, d: c.d, name: c.name, icon: '<span class="emo" aria-hidden="true">' + c.emo + '</span>' }, 'data-go="cat" data-cat="' + c.id + '"')).join('');
+  $('#catGrid').innerHTML = CATS.map((c, i) => tileHTML({ c: themed(c, i).c, d: themed(c, i).d, name: c.name, icon: '<span class="emo" aria-hidden="true">' + c.emo + '</span>' }, 'data-go="cat" data-cat="' + c.id + '"')).join('');
 }
 function renderAgeChip() { $('#ageChip').textContent = '🎂 Age ' + state.age; }
 
@@ -2400,7 +2455,7 @@ games.cat = (() => {
       const list = gamesFor(c.id, state.age);
       n = list.length;
       title.textContent = c.name; scr.style.background = c.bg;
-      grid.innerHTML = list.map(g => tileHTML(g, 'data-go="' + g.id + '"')).join('');
+      grid.innerHTML = list.map((g, i) => tileHTML(themed(g, i), 'data-go="' + g.id + '"')).join('');
       layoutTiles(grid, n);
       say(GAME_BY_ID[state.prev] ? 'Pick another game!' : c.say);
     },
@@ -3459,6 +3514,77 @@ games.freeze = (() => {
 })();
 
 /* =========================================================
+   LOOK: sunny park or snow princess
+   ========================================================= */
+function themed(g, i) {
+  if (state.look !== 'snow') return g;
+  const p = SNOW_TILES[i % SNOW_TILES.length];
+  return Object.assign({}, g, { c: p[0], d: p[1], t: null });
+}
+function castleSVG(id) {
+  return '<svg viewBox="0 0 220 170" aria-hidden="true"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1">' +
+    '<stop offset="0" stop-color="#F6FBFF"/><stop offset="1" stop-color="#A9CCFF"/></linearGradient></defs>' +
+    '<g fill="url(#' + id + ')" stroke="#fff" stroke-width="2.5" stroke-linejoin="round">' +
+    '<path d="M18 170 V102 L34 66 L50 102 V170 Z"/><path d="M170 170 V102 L186 66 L202 102 V170 Z"/>' +
+    '<path d="M48 170 V118 H172 V170 Z"/><path d="M58 170 V96 L71 70 L84 96 V170 Z"/><path d="M136 170 V96 L149 70 L162 96 V170 Z"/>' +
+    '<path d="M84 170 V72 L110 8 L136 72 V170 Z"/></g>' +
+    '<path d="M99 170 V142 Q110 128 121 142 V170 Z" fill="#8FB4F2"/>' +
+    '<g fill="#C9B8FF"><circle cx="110" cy="84" r="7"/><rect x="30" y="114" width="8" height="13" rx="4"/><rect x="182" y="114" width="8" height="13" rx="4"/>' +
+    '<rect x="67" y="108" width="8" height="12" rx="4"/><rect x="145" y="108" width="8" height="12" rx="4"/></g>' +
+    '<path d="M110 30 l3 6 6 1 -4.5 4 1.5 6 -6 -3 -6 3 1.5 -6 -4.5 -4 6 -1z" fill="#fff"/></svg>';
+}
+function dressScenery() {
+  $$('.castle-slot').forEach((slot, k) => { if (!slot.firstChild) slot.innerHTML = castleSVG('ice' + k); });
+  $$('.snowfall').forEach(box => {
+    if (box.firstChild) return;
+    for (let i = 0; i < 26; i++) {
+      const f = document.createElement('i');
+      f.textContent = '❄';
+      f.style.left = rand(0, 100).toFixed(1) + '%';
+      f.style.fontSize = rand(10, 26).toFixed(0) + 'px';
+      f.style.opacity = rand(.5, 1).toFixed(2);
+      f.style.animationDuration = rand(9, 19).toFixed(1) + 's';
+      f.style.animationDelay = (-rand(0, 19)).toFixed(1) + 's';
+      f.style.setProperty('--dx', rand(-50, 50).toFixed(0) + 'px');
+      box.appendChild(f);
+    }
+  });
+}
+function applyLook(look) {
+  state.look = look; store.set('look', look);
+  const snow = look === 'snow';
+  document.documentElement.dataset.look = look;
+  PARTY = snow ? SNOW_PARTY : COLORS.map(c => c.c);
+  $$('.s-ico').forEach(x => { x.textContent = snow ? '❄️' : '⭐'; });
+  $('#lookChip').textContent = 'Theme: ' + (snow ? '❄️' : '☀️');
+  if (snow) dressScenery();
+  $$('.age-btn').forEach((b, i) => {
+    if (!b.dataset.c0) { b.dataset.c0 = b.style.getPropertyValue('--c'); b.dataset.d0 = b.style.getPropertyValue('--d'); b.dataset.dark = b.classList.contains('t-dark') ? '1' : ''; }
+    const pal = SNOW_TILES[i % SNOW_TILES.length];
+    b.style.setProperty('--c', snow ? pal[0] : b.dataset.c0); b.style.setProperty('--d', snow ? pal[1] : b.dataset.d0);
+    b.classList.toggle('t-dark', !snow && b.dataset.dark === '1');
+  });
+  buildHome();
+  if (state.screen === 'home') games.home.layout();
+}
+$('#lookChip').addEventListener('click', () => {
+  applyLook(state.look === 'snow' ? 'sunny' : 'snow');
+  if (state.look === 'snow') { sfx.magic(); say('Snow princess theme!'); } else { sfx.yay(); say('Sunny park theme!'); }
+});
+const MASCOT_LINES = [
+  "Hi! I'm Princess Crystal. Let's play in the snow!",
+  'Every game you finish gives you a magic snowflake!',
+  "Brrr! Let's move and keep warm!",
+  "You're doing great! Pick a game!"
+];
+let mascotTurn = 0;
+$$('.mascot').forEach(m => m.addEventListener('click', () => {
+  const c = centerOf(m);
+  sfx.magic(); burst(c.x, c.y, SNOW_PARTY, 16); bump(m, 1.15);
+  say(state.screen === 'age' ? "Hi! I'm Princess Crystal. How old are you?" : MASCOT_LINES[mascotTurn++ % MASCOT_LINES.length]);
+}));
+
+/* =========================================================
    NAVIGATION & SHELL
    ========================================================= */
 function show(name, quiet) {
@@ -3479,7 +3605,8 @@ document.addEventListener('click', e => {
   let to = go.dataset.go;
   if (go.dataset.cat) state.cat = go.dataset.cat;
   if (to === 'home' && GAME_BY_ID[state.screen]) to = 'cat'; // a game's back button returns to its menu
-  sfx.boing(); show(to);
+  if (state.look === 'snow') sfx.magic(); else sfx.boing();
+  show(to);
 });
 
 const muteBtn = $('#muteBtn');
@@ -3644,7 +3771,7 @@ $('#timeUpGrown').addEventListener('click', () => openGate(openSheet));
 function start(data) {
   document.documentElement.lang = 'en';
   renderStars(); renderMute();
-  buildHome();
+  applyLook(state.look);
   if (data && data.cat) state.cat = data.cat;
   if (data && data.screen && data.screen !== 'age' && games[data.screen]) show(data.screen);
   else games.age.enter(true);

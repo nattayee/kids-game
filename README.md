@@ -16,6 +16,8 @@ Learning games for ages 4–12 with spoken English prompts, no ads and offline p
 
 ตอนเปิดเกม เด็กจะเลือกอายุก่อน (4–12 ปี) แล้วเกมและความยากจะปรับตามอายุนั้น
 
+เกมมี 2 ธีม: **เจ้าหญิงหิมะ ❄️** (หิมะตก ปราสาทน้ำแข็ง Princess Crystal และสะสมเกล็ดหิมะ) กับ **สวนสนุกกลางแดด ☀️** สลับได้ที่ปุ่ม **Theme** ในหน้าหลัก
+
 | หมวด | เกม |
 |---|---|
 | 🧠 Brain Games | Matching, Copy the Tune, What Comes Next?, Balloons |
